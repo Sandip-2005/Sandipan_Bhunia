@@ -24,3 +24,7 @@ services:
         value: log
       - key: DB_CONNECTION
         value: pgsql
+      - key: ADMIN_USER
+        sync: false
+      - key: ADMIN_PASS
+        sync: false
