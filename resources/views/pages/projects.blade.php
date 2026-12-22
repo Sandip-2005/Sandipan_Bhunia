@@ -1,6 +1,7 @@
 @extends('layout')
 
 @section('title', 'Projects - ' . ($settings['site_title'] ?? 'Sandipan Bhunia'))
+@section('description', 'Explore full-stack Laravel, PHP, MySQL, and PostgreSQL web applications built by Sandipan Bhunia, including E-Billing POS and Online Voting systems.')
 
 @section('content')
     @php

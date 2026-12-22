@@ -1,6 +1,7 @@
 @extends('layout')
 
 @section('title', 'Skills & Technologies - ' . ($settings['site_title'] ?? 'Sandipan Bhunia'))
+@section('description', 'Technical skills matrix of Sandipan Bhunia covering PHP, Laravel, MySQL, PostgreSQL, JavaScript, Bootstrap, Tailwind CSS, Git, and QA testing.')
 
 @section('content')
     @php

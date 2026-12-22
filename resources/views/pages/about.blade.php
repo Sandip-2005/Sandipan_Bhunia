@@ -1,6 +1,7 @@
 @extends('layout')
 
 @section('title', 'About Me - ' . ($settings['site_title'] ?? 'Sandipan Bhunia'))
+@section('description', 'Learn about Sandipan Bhunia — BCA student at Contai College (MAKAUT), Full-Stack Laravel Developer, and QA Engineer from West Bengal, India.')
 
 @section('content')
     @php

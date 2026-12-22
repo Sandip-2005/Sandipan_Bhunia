@@ -1,6 +1,8 @@
 @extends('layout')
 
-@section('title', $project->title . ' - Case Study')
+@section('title', $project->title . ' - Sandipan Bhunia Case Study')
+@section('description', \Illuminate\Support\Str::limit(strip_tags($project->description), 155))
+@section('og_type', 'article')
 
 @section('content')
     @php

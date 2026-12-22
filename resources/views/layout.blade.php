@@ -8,9 +8,74 @@
     <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="shortcut icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <link rel="apple-touch-icon" href="{{ asset('favicon.svg') }}?v=2">
-    <title>@yield('title', $settings['site_title'] ?? 'Sandipan Bhunia - Full Stack Developer')</title>
-    <meta name="description"
-        content="@yield('description', $settings['site_description'] ?? 'Full-Stack Laravel Developer & QA Automation Engineer crafting robust web applications.')">
+    @php
+        $seoTitle = trim($__env->yieldContent('title', $settings['site_title'] ?? 'Sandipan Bhunia - Full Stack Developer & QA Engineer'));
+        $seoDescription = trim($__env->yieldContent('description', $settings['site_description'] ?? 'Portfolio of Sandipan Bhunia — Full-Stack Laravel Developer & QA Engineer building scalable PHP, Laravel, MySQL, PostgreSQL, and Docker web applications.'));
+        $seoUrl = url()->current();
+        $seoImage = asset($settings['profile_photo'] ?? 'images/default-avatar.svg');
+        $seoName = 'Sandipan Bhunia';
+        $seoSameAs = array_values(array_filter([
+            $settings['github'] ?? 'https://github.com/Sandip-2005',
+            $settings['linkedin'] ?? 'https://linkedin.com/in/sandipan-bhunia/',
+        ]));
+        $jsonLd = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Person',
+                    'name' => $seoName,
+                    'url' => url('/'),
+                    'image' => $seoImage,
+                    'jobTitle' => $settings['hero_subtitle'] ?? 'Full Stack Developer & QA Engineer',
+                    'description' => $seoDescription,
+                    'email' => 'mailto:' . ($settings['email'] ?? 'sandipanbhunia18@gmail.com'),
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'addressLocality' => 'Purba Medinipur',
+                        'addressRegion' => 'West Bengal',
+                        'addressCountry' => 'IN',
+                    ],
+                    'alumniOf' => [
+                        '@type' => 'CollegeOrUniversity',
+                        'name' => 'Contai College (MAKAUT)',
+                    ],
+                    'sameAs' => $seoSameAs,
+                    'knowsAbout' => ['PHP', 'Laravel', 'PostgreSQL', 'MySQL', 'JavaScript', 'Bootstrap', 'Tailwind CSS', 'Docker', 'Manual Testing', 'Quality Assurance'],
+                ],
+                [
+                    '@type' => 'WebSite',
+                    'name' => $seoName . ' Portfolio',
+                    'url' => url('/'),
+                    'description' => $seoDescription,
+                ],
+            ],
+        ];
+    @endphp
+    <title>{{ $seoTitle }}</title>
+    <meta name="description" content="{{ $seoDescription }}">
+    <meta name="keywords" content="Sandipan Bhunia, Full Stack Developer, Laravel Developer, PHP Developer, QA Engineer, Software Tester, PostgreSQL, MySQL, Portfolio, West Bengal, Contai College, MAKAUT">
+    <meta name="author" content="{{ $seoName }}">
+    <meta name="robots" content="index, follow, max-image-preview:large">
+    <meta name="theme-color" content="#0D0D0F">
+    <link rel="canonical" href="{{ $seoUrl }}">
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:title" content="{{ $seoTitle }}">
+    <meta property="og:description" content="{{ $seoDescription }}">
+    <meta property="og:url" content="{{ $seoUrl }}">
+    <meta property="og:site_name" content="{{ $seoName }}">
+    <meta property="og:image" content="{{ $seoImage }}">
+    <meta property="og:locale" content="en_US">
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $seoTitle }}">
+    <meta name="twitter:description" content="{{ $seoDescription }}">
+    <meta name="twitter:image" content="{{ $seoImage }}">
+
+    <!-- JSON-LD Structured Data (Person + WebSite) -->
+    <script type="application/ld+json">{!! json_encode($jsonLd, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
 
     <!-- Prevent flash of wrong theme before paint -->
     <script>

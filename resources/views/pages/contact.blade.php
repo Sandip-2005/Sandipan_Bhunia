@@ -1,6 +1,7 @@
 @extends('layout')
 
 @section('title', 'Contact - ' . ($settings['site_title'] ?? 'Sandipan Bhunia'))
+@section('description', 'Get in touch with Sandipan Bhunia for Full-Stack Laravel web development, backend APIs, database design, or QA collaboration.')
 
 @section('content')
     @php

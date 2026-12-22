@@ -1,6 +1,7 @@
 @extends('layout')
 
 @section('title', 'In the Lab - ' . ($settings['site_title'] ?? 'Sandipan Bhunia'))
+@section('description', 'Upcoming experiments, prototypes, and work-in-progress software projects from Sandipan Bhunia.')
 
 @section('content')
     @php

@@ -1,6 +1,7 @@
 @extends('layout')
 
 @section('title', 'Achievements - ' . ($settings['site_title'] ?? 'Sandipan Bhunia'))
+@section('description', 'QA achievements, manual testing milestones, bug hunting impact, and academic highlights of Sandipan Bhunia.')
 
 @section('content')
     @php

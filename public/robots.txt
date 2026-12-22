@@ -1,2 +1,11 @@
 User-agent: *
-Disallow:
+Allow: /
+
+# Disallow admin & internal diagnostic routes
+Disallow: /secret-gateway/
+Disallow: /debug
+Disallow: /cleanup-duplicates
+Disallow: /test-projects
+Disallow: /artisan/
+
+Sitemap: https://sandipanbhunia.onrender.com/sitemap.xml

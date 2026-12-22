@@ -256,6 +256,48 @@ Route::get('/', function () {
 
 Route::post('/contact', [HomeController::class, 'contact'])->name('contact');
 
+// Dynamic XML Sitemap for Search Engines (Google, Bing, etc.)
+Route::get('/sitemap.xml', function () {
+    $baseUrl = rtrim(config('app.url') ?: url('/'), '/');
+    $staticPages = [
+        ['loc' => $baseUrl . '/', 'priority' => '1.0', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl . '/about', 'priority' => '0.9', 'changefreq' => 'monthly'],
+        ['loc' => $baseUrl . '/projects', 'priority' => '0.9', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl . '/skills', 'priority' => '0.8', 'changefreq' => 'monthly'],
+        ['loc' => $baseUrl . '/achievements', 'priority' => '0.8', 'changefreq' => 'monthly'],
+        ['loc' => $baseUrl . '/lab', 'priority' => '0.7', 'changefreq' => 'weekly'],
+        ['loc' => $baseUrl . '/contact', 'priority' => '0.8', 'changefreq' => 'monthly'],
+    ];
+
+    $projects = \App\Models\Project::where('is_active', true)->orderBy('sort_order')->get();
+
+    $xml = '<?xml version="1.0" encoding="UTF-8"?>' . "\n";
+    $xml .= '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' . "\n";
+
+    foreach ($staticPages as $page) {
+        $xml .= "  <url>\n";
+        $xml .= "    <loc>" . e($page['loc']) . "</loc>\n";
+        $xml .= "    <lastmod>" . now()->toDateString() . "</lastmod>\n";
+        $xml .= "    <changefreq>{$page['changefreq']}</changefreq>\n";
+        $xml .= "    <priority>{$page['priority']}</priority>\n";
+        $xml .= "  </url>\n";
+    }
+
+    foreach ($projects as $project) {
+        $lastmod = ($project->updated_at ?? now())->toDateString();
+        $xml .= "  <url>\n";
+        $xml .= "    <loc>" . e($baseUrl . '/projects/' . $project->id) . "</loc>\n";
+        $xml .= "    <lastmod>{$lastmod}</lastmod>\n";
+        $xml .= "    <changefreq>monthly</changefreq>\n";
+        $xml .= "    <priority>0.8</priority>\n";
+        $xml .= "  </url>\n";
+    }
+
+    $xml .= '</urlset>';
+
+    return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
+})->name('sitemap');
+
 // Dedicated Multipage Portfolio Routes
 Route::get('/about', [HomeController::class, 'about'])->name('about');
 Route::get('/projects', [HomeController::class, 'projects'])->name('projects.index');
