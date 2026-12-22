@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="sbGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8B8BFF"/>
+      <stop offset="50%" stop-color="#D8A7FF"/>
+      <stop offset="100%" stop-color="#FFD6BA"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="16" fill="#0D0D0F"/>
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="url(#sbGrad)" stroke-width="2.5" stroke-opacity="0.75"/>
+  <path d="M32 10C33.2 23.8 40.2 30.8 54 32C40.2 33.2 33.2 40.2 32 54C30.8 40.2 23.8 33.2 10 32C23.8 30.8 30.8 23.8 32 10Z" fill="url(#sbGrad)"/>
+  <circle cx="32" cy="32" r="4.5" fill="#0D0D0F"/>
+</svg>

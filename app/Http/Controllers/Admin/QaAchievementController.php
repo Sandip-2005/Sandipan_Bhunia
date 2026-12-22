@@ -33,10 +33,13 @@ class QaAchievementController extends Controller
             'evidence_link' => 'nullable|url',
             'sort_order' => 'nullable|integer',
             'is_featured' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
-        QaAchievement::create($request->all());
+        $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
+        QaAchievement::create($data);
 
         return redirect()->route('admin.qa-achievements.index')->with('success', 'QA Achievement created successfully!');
     }
@@ -65,10 +68,13 @@ class QaAchievementController extends Controller
             'evidence_link' => 'nullable|url',
             'sort_order' => 'nullable|integer',
             'is_featured' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
-        $qaAchievement->update($request->all());
+        $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
+        $qaAchievement->update($data);
 
         return redirect()->route('admin.qa-achievements.index')->with('success', 'QA Achievement updated successfully!');
     }

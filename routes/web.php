@@ -8,6 +8,9 @@ use App\Http\Controllers\Admin\UpcomingProjectController;
 use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\QaAchievementController;
 use App\Http\Controllers\Admin\CvController;
+use App\Http\Controllers\Admin\ThemeController;
+use App\Http\Controllers\Admin\EducationController;
+use App\Http\Controllers\Admin\ContactMessageController;
 
 // Simple health check route
 Route::get('/health', function () {
@@ -253,6 +256,15 @@ Route::get('/', function () {
 
 Route::post('/contact', [HomeController::class, 'contact'])->name('contact');
 
+// Dedicated Multipage Portfolio Routes
+Route::get('/about', [HomeController::class, 'about'])->name('about');
+Route::get('/projects', [HomeController::class, 'projects'])->name('projects.index');
+Route::get('/projects/{project}', [HomeController::class, 'showProject'])->name('projects.show');
+Route::get('/lab', [HomeController::class, 'lab'])->name('lab');
+Route::get('/skills', [HomeController::class, 'skills'])->name('skills');
+Route::get('/achievements', [HomeController::class, 'achievements'])->name('achievements');
+Route::get('/contact', [HomeController::class, 'contactPage'])->name('contact.page');
+
 // Public CV routes - Enhanced with viewing capability
 Route::get('/cv/download', function () {
     $cv = \App\Models\Cv::where('is_public', true)->orderBy('sort_order')->orderBy('id', 'desc')->first();
@@ -315,12 +327,31 @@ Route::prefix('secret-gateway')->group(function () {
         Route::get('/settings', [AdminController::class, 'settings'])->name('admin.settings');
         Route::post('/settings', [AdminController::class, 'updateSettings'])->name('admin.settings.update');
         Route::post('/upload-profile-photo', [AdminController::class, 'uploadProfilePhoto'])->name('admin.upload.profile');
+
+        // UI Builder: Dynamic Themes & Page Sections
+        Route::prefix('ui-builder')->group(function () {
+            Route::get('/', [ThemeController::class, 'index'])->name('admin.themes.index');
+            Route::post('/themes', [ThemeController::class, 'store'])->name('admin.themes.store');
+            Route::get('/themes/{theme}/edit', [ThemeController::class, 'edit'])->name('admin.themes.edit');
+            Route::put('/themes/{theme}', [ThemeController::class, 'update'])->name('admin.themes.update');
+            Route::post('/themes/{theme}/activate', [ThemeController::class, 'activate'])->name('admin.themes.activate');
+            Route::post('/themes/{theme}/duplicate', [ThemeController::class, 'duplicate'])->name('admin.themes.duplicate');
+            Route::delete('/themes/{theme}', [ThemeController::class, 'destroy'])->name('admin.themes.destroy');
+            Route::post('/themes/reset-default', [ThemeController::class, 'resetDefault'])->name('admin.themes.reset');
+        });
         
         // Resource Routes
         Route::resource('projects', ProjectController::class, ['as' => 'admin']);
         Route::resource('upcoming-projects', UpcomingProjectController::class, ['as' => 'admin']);
         Route::resource('skills', SkillController::class, ['as' => 'admin']);
         Route::resource('qa-achievements', QaAchievementController::class, ['as' => 'admin']);
+        Route::resource('educations', EducationController::class, ['as' => 'admin'])->except(['show']);
         Route::resource('cvs', CvController::class, ['as' => 'admin'])->except(['create', 'show', 'edit']);
+
+        // Contact Messages Inbox
+        Route::get('/messages', [ContactMessageController::class, 'index'])->name('admin.messages.index');
+        Route::post('/messages/mark-all-read', [ContactMessageController::class, 'markAllRead'])->name('admin.messages.mark-all-read');
+        Route::post('/messages/{message}/toggle-read', [ContactMessageController::class, 'toggleRead'])->name('admin.messages.toggle-read');
+        Route::delete('/messages/{message}', [ContactMessageController::class, 'destroy'])->name('admin.messages.destroy');
     });
 });

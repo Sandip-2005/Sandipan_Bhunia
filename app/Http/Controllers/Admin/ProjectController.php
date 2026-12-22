@@ -32,10 +32,12 @@ class ProjectController extends Controller
             'features' => 'nullable|array',
             'sort_order' => 'nullable|integer',
             'is_featured' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
         $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
         
         if ($request->hasFile('image')) {
             $data['image'] = ImageUploadService::upload($request->file('image'), 'uploads/projects');
@@ -68,10 +70,12 @@ class ProjectController extends Controller
             'features' => 'nullable|array',
             'sort_order' => 'nullable|integer',
             'is_featured' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
         $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
         
         if ($request->hasFile('image')) {
             // Delete old image

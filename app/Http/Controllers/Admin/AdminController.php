@@ -53,12 +53,24 @@ class AdminController extends Controller
     public function authenticate(Request $request)
     {
         $request->validate([
-            'username' => 'required',
-            'password' => 'required'
+            'username' => 'required|string',
+            'password' => 'required|string',
         ]);
 
-        // Simple authentication - in production, use proper authentication
-        if ($request->username === 'SandipanBhunia2005' && $request->password === '@SandipanBhunia2005') {
+        $expectedUser = (string) config('portfolio.admin_user', env('ADMIN_USER', ''));
+        $expectedPass = (string) config('portfolio.admin_pass', env('ADMIN_PASS', ''));
+
+        if ($expectedUser === '' || $expectedPass === '') {
+            return back()->withErrors([
+                'credentials' => 'Admin credentials are not configured in the environment (ADMIN_USER / ADMIN_PASS).',
+            ]);
+        }
+
+        $userMatches = hash_equals($expectedUser, (string) $request->input('username'));
+        $passMatches = hash_equals($expectedPass, (string) $request->input('password'));
+
+        if ($userMatches && $passMatches) {
+            $request->session()->regenerate();
             session(['admin_authenticated' => true]);
             return redirect()->route('admin.dashboard');
         }

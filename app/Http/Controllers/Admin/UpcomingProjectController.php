@@ -30,10 +30,13 @@ class UpcomingProjectController extends Controller
             'status' => 'required|in:planning,in_progress,testing,delayed',
             'current_phase' => 'nullable|string',
             'milestones' => 'nullable|array',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
-        UpcomingProject::create($request->all());
+        $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
+        UpcomingProject::create($data);
 
         return redirect()->route('admin.upcoming-projects.index')->with('success', 'Upcoming project created successfully!');
     }
@@ -59,10 +62,13 @@ class UpcomingProjectController extends Controller
             'status' => 'required|in:planning,in_progress,testing,delayed',
             'current_phase' => 'nullable|string',
             'milestones' => 'nullable|array',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
-        $upcomingProject->update($request->all());
+        $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
+        $upcomingProject->update($data);
 
         return redirect()->route('admin.upcoming-projects.index')->with('success', 'Upcoming project updated successfully!');
     }

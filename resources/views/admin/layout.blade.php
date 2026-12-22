@@ -4,6 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
+    <link rel="icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
+    <link rel="shortcut icon" type="image/svg+xml" href="{{ asset('favicon.svg') }}?v=2">
     <title>@yield('title', 'Admin Dashboard') - Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
@@ -34,6 +36,9 @@
         }
     </script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     
     <style>
@@ -155,9 +160,9 @@
         </button>
 
         <!-- Sidebar -->
-        <div id="sidebar" class="fixed lg:relative w-80 bg-gray-800 shadow-2xl z-40 h-full transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
+        <div id="sidebar" class="fixed lg:relative w-80 bg-gray-800 shadow-2xl z-40 h-full flex flex-col overflow-hidden transform -translate-x-full lg:translate-x-0 transition-transform duration-300 ease-in-out">
             <!-- Sidebar Header -->
-            <div class="p-6 gradient-bg">
+            <div class="p-6 gradient-bg shrink-0">
                 <div class="flex items-center space-x-4">
                     <div class="w-12 h-12 rounded-xl bg-white/20 flex items-center justify-center animate-bounce-in">
                         <i class="fas fa-user-shield text-2xl text-white"></i>
@@ -170,7 +175,7 @@
             </div>
             
             <!-- Navigation -->
-            <nav class="mt-6 px-4 space-y-2">
+            <nav class="mt-6 px-4 pb-8 space-y-2 flex-1 overflow-y-auto min-h-0">
                 <!-- Main Section -->
                 <div class="mb-6">
                     <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 mb-3">
@@ -213,6 +218,32 @@
                         </div>
                         <span class="font-medium">QA Achievements</span>
                     </a>
+                    <a href="{{ route('admin.educations.index') }}" class="menu-item flex items-center px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.educations.*') ? 'active text-white' : '' }}">
+                        <div class="w-10 h-10 rounded-lg bg-sky-500/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-graduation-cap text-sky-400"></i>
+                        </div>
+                        <span class="font-medium">Education</span>
+                    </a>
+                    @php
+                        try {
+                            $__unreadMsgs = \Illuminate\Support\Facades\Schema::hasTable('contact_messages')
+                                ? \App\Models\ContactMessage::where('is_read', false)->count()
+                                : 0;
+                        } catch (\Throwable) {
+                            $__unreadMsgs = 0;
+                        }
+                    @endphp
+                    <a href="{{ route('admin.messages.index') }}" class="menu-item flex items-center justify-between px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.messages.*') ? 'active text-white' : '' }}">
+                        <div class="flex items-center">
+                            <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center mr-3">
+                                <i class="fas fa-envelope text-pink-400"></i>
+                            </div>
+                            <span class="font-medium">Messages</span>
+                        </div>
+                        @if($__unreadMsgs > 0)
+                            <span class="px-2 py-0.5 text-xs font-bold rounded-full bg-pink-500 text-white">{{ $__unreadMsgs }}</span>
+                        @endif
+                    </a>
                     <a href="{{ route('admin.cvs.index') }}" class="menu-item flex items-center px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.cvs.*') ? 'active text-white' : '' }}">
                         <div class="w-10 h-10 rounded-lg bg-emerald-500/20 flex items-center justify-center mr-3">
                             <i class="fas fa-file-pdf text-emerald-400"></i>
@@ -224,8 +255,14 @@
                 <!-- Settings Section -->
                 <div class="mb-6">
                     <p class="text-xs font-semibold text-gray-400 uppercase tracking-wider px-4 mb-3">
-                        <i class="fas fa-cog mr-2"></i>Settings
+                        <i class="fas fa-cog mr-2"></i>Appearance & Settings
                     </p>
+                    <a href="{{ route('admin.themes.index') }}" class="menu-item flex items-center px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.themes.*') ? 'active text-white' : '' }}">
+                        <div class="w-10 h-10 rounded-lg bg-pink-500/20 flex items-center justify-center mr-3">
+                            <i class="fas fa-palette text-pink-400"></i>
+                        </div>
+                        <span class="font-medium">UI & Theme Builder</span>
+                    </a>
                     <a href="{{ route('admin.settings') }}" class="menu-item flex items-center px-4 py-3 text-gray-300 hover:text-white rounded-xl transition-all {{ request()->routeIs('admin.settings') ? 'active text-white' : '' }}">
                         <div class="w-10 h-10 rounded-lg bg-indigo-500/20 flex items-center justify-center mr-3">
                             <i class="fas fa-sliders-h text-indigo-400"></i>

@@ -1,705 +1,288 @@
 @extends('layout')
 
 @section('content')
-    <!-- Hero Section -->
-    <section id="home" class="d-flex align-items-center">
-        <!-- Floating Elements for Visual Appeal -->
-        <div class="floating-elements">
-            <div class="floating-element" style="top: 10%; left: 10%; animation-delay: 0s;">
-                <i class="fas fa-code" style="color: var(--primary-color); font-size: 2rem; opacity: 0.3;"></i>
-            </div>
-            <div class="floating-element" style="top: 20%; right: 15%; animation-delay: 2s;">
-                <i class="fas fa-laptop-code" style="color: var(--secondary-color); font-size: 1.5rem; opacity: 0.3;"></i>
-            </div>
-            <div class="floating-element" style="bottom: 30%; left: 5%; animation-delay: 4s;">
-                <i class="fas fa-database" style="color: var(--accent-color); font-size: 1.8rem; opacity: 0.3;"></i>
-            </div>
-            <div class="floating-element" style="bottom: 15%; right: 10%; animation-delay: 1s;">
-                <i class="fas fa-bug" style="color: var(--warning-color); font-size: 1.6rem; opacity: 0.3;"></i>
-            </div>
-        </div>
+    @php
+        $projStyle = $themeService?->getModuleStyle('projects') ?? ['card_variant' => 'elevated', 'hover_effect' => 'lift', 'border_style' => 'solid'];
+        $labStyle  = $themeService?->getModuleStyle('lab') ?? ['card_variant' => 'elevated', 'hover_effect' => 'lift', 'border_style' => 'solid'];
+        $qaStyle   = $themeService?->getModuleStyle('qa_achievements') ?? ['card_variant' => 'elevated', 'hover_effect' => 'lift', 'border_style' => 'solid'];
+        $ctaStyle  = $themeService?->getModuleStyle('contact') ?? ['card_variant' => 'elevated', 'hover_effect' => 'none', 'border_style' => 'solid'];
 
-        <div class="container">
-            <div class="row align-items-center g-3">
-                <div class="col-lg-6 mb-3 mb-lg-0 order-2 order-lg-1">
-                    <div class="animate-fadeInUp">
+        $cardClasses = fn (array $s, array $ui = []) => implode(' ', [
+            'obsidian-card',
+            'ui-card--' . ($ui['variant'] ?? $s['card_variant'] ?? 'elevated'),
+            'ui-hover--' . ($ui['hover_effect'] ?? $s['hover_effect'] ?? 'lift'),
+            'ui-border--' . ($ui['border_style'] ?? $s['border_style'] ?? 'solid'),
+        ]);
+    @endphp
 
-                        <!-- Unique Name Hero Block -->
-                        <div class="hero-name-block mb-3">
-                            <div class="hero-greeting">
-                                <span class="hero-greeting-line"></span>
-                                <span class="hero-greeting-text">Hello, World! 👋</span>
-                            </div>
-                            <h1 class="hero-identity">
-                                <span class="hero-im">I'm</span>
-                                <span class="hero-firstname">Sandipan</span>
-                                <span class="hero-lastname-wrapper">
-                                    <span class="hero-lastname">Bhunia</span>
-                                    <span class="hero-lastname-glow">Bhunia</span>
-                                </span>
-                            </h1>
-                        </div>
+    {{-- HERO --}}
+    <section id="home" class="hero-grid-section text-center">
+        <div class="hero-grid-bg"></div>
+        <div class="hero-glow-orb"></div>
 
-                        <h2 class="h3 text-white-50 mb-3 hero-subtitle">
-                            {{ $settings['hero_subtitle'] ?? 'Full Stack Developer & QA Engineer' }}
-                        </h2>
-                        <p class="lead text-white-50 mb-4">
-                            {{ $settings['hero_description'] ?? 'Passionate about building dynamic web applications, real-time billing systems, and secure dashboards.' }}
-                        </p>
+        <svg class="hero-sparkle d-none d-sm-block" style="top: 18%; left: 16%; width: 22px; height: 22px; animation-delay: 0s;" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0C12.6 7.4 16.6 11.4 24 12C16.6 12.6 12.6 16.6 12 24C11.4 16.6 7.4 12.6 0 12C7.4 11.4 11.4 7.4 12 0Z" fill="#D8A7FF"/>
+        </svg>
+        <svg class="hero-sparkle" style="top: 22%; right: 14%; width: 28px; height: 28px; animation-delay: 1.2s;" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0C12.6 7.4 16.6 11.4 24 12C16.6 12.6 12.6 16.6 12 24C11.4 16.6 7.4 12.6 0 12C7.4 11.4 11.4 7.4 12 0Z" fill="#FFD6BA"/>
+        </svg>
+        <svg class="hero-sparkle d-none d-md-block" style="bottom: 24%; left: 20%; width: 26px; height: 26px; animation-delay: 2.1s;" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0C12.6 7.4 16.6 11.4 24 12C16.6 12.6 12.6 16.6 12 24C11.4 16.6 7.4 12.6 0 12C7.4 11.4 11.4 7.4 12 0Z" fill="#8B8BFF"/>
+        </svg>
+        <svg class="hero-sparkle d-none d-sm-block" style="bottom: 20%; right: 19%; width: 18px; height: 18px; animation-delay: 0.7s;" viewBox="0 0 24 24" fill="none">
+            <path d="M12 0C12.6 7.4 16.6 11.4 24 12C16.6 12.6 12.6 16.6 12 24C11.4 16.6 7.4 12.6 0 12C7.4 11.4 11.4 7.4 12 0Z" fill="#D8A7FF" fill-opacity="0.85"/>
+        </svg>
 
-                        <!-- Main Action Buttons -->
-                        <div class="d-flex flex-column flex-sm-row gap-2 mb-3">
-                            <a href="#projects" class="btn-handmade">
-                                <i class="fas fa-eye me-2"></i>View My Work
-                            </a>
-                            <a href="#contact" class="btn btn-outline-light rounded-pill px-4 py-2">
-                                <i class="fas fa-envelope me-2"></i>Get In Touch
-                            </a>
-                        </div>
+        <div class="container-obsidian position-relative" style="z-index: 2;">
+            <h1 class="hero-title">
+                I design and build clean,
+                <span class="text-gradient">scalable web applications</span>
+            </h1>
 
-                        <!-- CV Download Section -->
-                        @if(isset($publicCvs) && $publicCvs->count() > 0)
-                            <div class="cv-section">
-                                <h6 class="text-white-50 mb-2 fw-semibold">
-                                    <i class="fas fa-file-pdf me-2 text-danger"></i>Download My Resume
-                                </h6>
-                                @foreach($publicCvs as $cv)
-                                    <div class="d-flex flex-column flex-sm-row gap-2 mb-2">
-                                        <a href="{{ $cv->download_url }}" class="btn-cv-download flex-fill" target="_blank"
-                                            title="Download {{ $cv->label }}">
-                                            <i class="fas fa-download me-2"></i>Download {{ $cv->label }}
-                                        </a>
-                                        <button
-                                            onclick="viewCV('{{ $cv->id }}', '{{ addslashes($cv->label) }}', '{{ $cv->embed_url }}', '{{ $cv->download_url }}')"
-                                            class="btn-cv-view flex-fill" title="View {{ $cv->label }}">
-                                            <i class="fas fa-eye me-2"></i>Preview {{ $cv->label }}
-                                        </button>
-                                    </div>
-                                @endforeach
-                            </div>
-                        @endif
-                    </div>
-                </div>
-
-                <div class="col-lg-6 text-center order-1 order-lg-2 mb-4 mb-lg-0">
-                    <div class="animate-float">
-                        <div class="position-relative d-inline-block">
-                            @if(isset($settings['profile_photo']) && $settings['profile_photo'])
-                                <!-- Profile Photo with Simplified Loading -->
-                                <div class="position-relative" id="profilePhotoContainer">
-                                    <img src="{{ asset($settings['profile_photo']) }}?v={{ time() }}"
-                                        alt="Sandipan Bhunia"
-                                        class="shadow-lg profile-image"
-                                        style="width: 320px; height: 320px; object-fit: cover; border-radius: 50%;"
-                                        id="profilePhoto"
-                                        onload="this.style.opacity='1'; document.getElementById('profilePhotoLoader').style.display='none';"
-                                        onerror="this.src='{{ asset('images/default-avatar.svg') }}'; this.style.opacity='1'; document.getElementById('profilePhotoLoader').style.display='none';">
-                                    <!-- Loading placeholder -->
-                                    <div id="profilePhotoLoader" class="position-absolute top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center bg-light rounded-circle" style="width: 320px; height: 320px; z-index: 10;">
-                                        <div class="spinner-border text-primary" role="status">
-                                            <span class="visually-hidden">Loading...</span>
-                                        </div>
-                                    </div>
-                                    <div class="position-absolute bottom-0 end-0 bg-primary rounded-circle p-3 shadow profile-badge" style="z-index: 11;">
-                                        <i class="fas fa-code text-white fa-2x"></i>
-                                    </div>
-                                </div>
-                                
-                                <script>
-                                // Immediate check for cached image
-                                (function() {
-                                    const img = document.getElementById('profilePhoto');
-                                    const loader = document.getElementById('profilePhotoLoader');
-                                    
-                                    if (img && loader) {
-                                        // Set initial opacity
-                                        img.style.opacity = '0';
-                                        img.style.transition = 'opacity 0.3s ease';
-                                        
-                                        // Check if already loaded
-                                        if (img.complete && img.naturalHeight !== 0) {
-                                            img.style.opacity = '1';
-                                            loader.style.display = 'none';
-                                        } else {
-                                            // Fallback timeout
-                                            setTimeout(function() {
-                                                if (loader.style.display !== 'none') {
-                                                    if (img.complete && img.naturalHeight !== 0) {
-                                                        img.style.opacity = '1';
-                                                        loader.style.display = 'none';
-                                                    } else {
-                                                        img.src = '{{ asset('images/default-avatar.svg') }}';
-                                                        img.style.opacity = '1';
-                                                        loader.style.display = 'none';
-                                                    }
-                                                }
-                                            }, 3000);
-                                        }
-                                    }
-                                })();
-                                </script>
-                            @else
-                                <!-- Default Professional Avatar -->
-                                <div class="position-relative">
-                                    <img src="{{ asset('images/default-avatar.svg') }}"
-                                        alt="Sandipan Bhunia - Full Stack Developer"
-                                        class="shadow-lg profile-image"
-                                        style="width: 320px; height: 320px; object-fit: cover; border-radius: 50%;">
-                                    <div
-                                        class="position-absolute bottom-0 end-0 bg-primary rounded-circle p-3 shadow profile-badge">
-                                        <i class="fas fa-code text-white fa-2x"></i>
-                                    </div>
-                                </div>
-                            @endif
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="py-5 section-animate">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="display-5 fw-bold text-white mb-4 section-title">About Me</h2>
-                <p class="lead text-white-50">A passionate full-stack developer with expertise in modern web technologies
-                </p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-md-4">
-                    <div class="handmade-card p-4 h-100 text-center section-animate">
-                        <div class="mb-3">
-                            <i class="fas fa-graduation-cap fa-2x animate-bounce-in"
-                                style="color: var(--primary-color);"></i>
-                        </div>
-                        <h5 class="fw-bold text-white mb-3">Education</h5>
-                        <p class="text-white-50 mb-3">Bachelor of Computer Application</p>
-                        <small class="text-muted">Contai College (MAKAUT) | 2023 - 2026</small>
-                        <div class="mt-3">
-                            <span class="badge bg-primary">SGPA: 8.86, 8.18, 7.43, 7.83</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="handmade-card p-4 h-100 text-center section-animate">
-                        <div class="mb-3">
-                            <i class="fas fa-code fa-2x text-success animate-bounce-in"></i>
-                        </div>
-                        <h5 class="fw-bold text-white mb-3">Experience</h5>
-                        <p class="text-white-50 mb-3">Full Stack Development</p>
-                        <small class="text-muted">PHP, Laravel, MySQL, Modern Web Technologies</small>
-                    </div>
-                </div>
-
-                <div class="col-md-4">
-                    <div class="handmade-card p-4 h-100 text-center section-animate">
-                        <div class="mb-3">
-                            <i class="fas fa-map-marker-alt fa-2x text-warning animate-bounce-in"></i>
-                        </div>
-                        <h5 class="fw-bold text-white mb-3">Location</h5>
-                        <p class="text-white-50 mb-3">{{ $settings['location'] ?? 'Chaltatalya, Khejuri' }}</p>
-                        <small class="text-muted">Purba Medinipur, West Bengal, India</small>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Projects Section -->
-    @if($projects->count() > 0)
-        <section id="projects" class="py-5 section-animate">
-            <div class="container">
-                <div class="text-center mb-5">
-                    <h2 class="display-5 fw-bold text-white mb-4 section-title">Featured Projects</h2>
-                    <p class="lead text-white-50">Some of my recent work and achievements</p>
-                </div>
-
-                <div class="row g-4">
-                    @foreach($projects as $project)
-                        <div class="col-lg-6">
-                            <div class="handmade-card p-4 h-100 section-animate">
-                                @if($project->image)
-                                    <div class="mb-4">
-                                        <img src="{{ $project->image_url }}" alt="{{ $project->title }}" class="img-fluid rounded"
-                                            style="height: 200px; width: 100%; object-fit: cover;">
-                                    </div>
-                                @endif
-
-                                <h5 class="fw-bold text-white mb-3">{{ $project->title }}</h5>
-                                <p class="text-white-50 mb-4">{{ Str::limit($project->description, 120) }}</p>
-
-                                <div class="mb-4">
-                                    @foreach($project->tech_stack_array as $tech)
-                                        <span class="badge me-2 mb-2" style="background: var(--primary-color);">{{ trim($tech) }}</span>
-                                    @endforeach
-                                </div>
-
-                                <div class="d-flex gap-3">
-                                    @if($project->github_link)
-                                        <a href="{{ $project->github_link }}" target="_blank" class="text-white-50 hover-primary">
-                                            <i class="fab fa-github fa-lg"></i>
-                                        </a>
-                                    @endif
-                                    @if($project->live_link)
-                                        <a href="{{ $project->live_link }}" target="_blank" class="text-white-50 hover-primary">
-                                            <i class="fas fa-external-link-alt fa-lg"></i>
-                                        </a>
-                                    @endif
-                                </div>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-
-                @if($allProjects->count() > $projects->count())
-                    <div class="text-center mt-5">
-                        <button onclick="showAllProjects()" class="btn-handmade">
-                            <i class="fas fa-eye me-2"></i>View All Projects
-                        </button>
-                    </div>
+            <p class="hero-subtitle">
+                {{ $settings['hero_subtitle'] ?? 'Full-Stack Laravel Developer & QA Automation Engineer' }}
+                @if(!empty($settings['hero_description']))
+                    — {{ $settings['hero_description'] }}
                 @endif
+            </p>
+
+            <div class="d-flex flex-wrap align-items-center justify-content-center gap-3">
+                <a href="{{ route('projects.index') }}" class="btn-pill-outline btn-pill-lg">View Projects</a>
+                <a href="{{ route('contact.page') }}" class="btn-pill-gradient btn-pill-lg">
+                    <span>Hire Me</span>
+                    <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    {{-- TECH STACK MARQUEE --}}
+    @if(isset($skills) && $skills->count() > 0)
+        <section class="marquee-strip" aria-label="Technology Stack">
+            <div class="marquee-track">
+                @for($loopCopy = 0; $loopCopy < 2; $loopCopy++)
+                    @foreach($skills as $skill)
+                        @php
+                            $iconVal = trim((string) $skill->icon);
+                            $isFa = $iconVal !== '' && preg_match('/\b(fa|fas|far|fab|fal|fad)\b|\bfa-[a-z0-9-]+/i', $iconVal) === 1;
+                        @endphp
+                        <span class="marquee-item">
+                            @if($isFa)
+                                <i class="{{ $iconVal }}"></i>
+                            @elseif($iconVal !== '')
+                                <span>{{ $iconVal }}</span>
+                            @else
+                                <i class="fas fa-code"></i>
+                            @endif
+                            <span>{{ $skill->name }}</span>
+                        </span>
+                        <span class="marquee-sep" aria-hidden="true">✦</span>
+                    @endforeach
+                @endfor
             </div>
         </section>
     @endif
 
-    <!-- In the Lab Section -->
-    @if($upcomingProjects->count() > 0)
-        <section id="upcoming" class="py-5">
-            <div class="container">
-                <div class="text-center mb-5">
-                    <h2 class="display-5 fw-bold text-white mb-4">🧪 In the Lab</h2>
-                    <p class="lead text-white-50">Projects currently in development</p>
-                </div>
+    {{-- PROCESS TIMELINE + FEATURED PROJECTS --}}
+    <section class="py-5" style="padding-top: 4.5rem !important; padding-bottom: 3rem !important;">
+        <div class="container-obsidian">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-5" id="process">
+                    <h2 class="section-heading mb-4">
+                        My process to build &amp; test
+                        <span class="sparkle-inline">✦</span>
+                    </h2>
 
-                <div class="row g-4">
-                    @foreach($upcomingProjects as $project)
-                        <div class="col-md-6">
-                            <div class="handmade-card p-4 h-100">
-                                <div class="d-flex justify-content-between align-items-start mb-3">
-                                    <h5 class="fw-bold text-white">{{ $project->title }}</h5>
-                                    <span
-                                        class="badge {{ $project->status == 'in_progress' ? 'bg-warning' : ($project->status == 'planning' ? 'bg-info' : 'bg-secondary') }}">
-                                        {{ ucfirst(str_replace('_', ' ', $project->status)) }}
-                                    </span>
-                                </div>
-
-                                <p class="text-white-50 mb-4">{{ $project->description }}</p>
-
-                                <div class="mb-4">
-                                    <div class="d-flex justify-content-between mb-2">
-                                        <small class="text-white-50">Progress</small>
-                                        <small class="text-white-50">{{ $project->progress_percentage }}%</small>
-                                    </div>
-                                    <div class="skill-progress">
-                                        <div class="skill-progress-bar" data-width="{{ $project->progress_percentage }}"></div>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex align-items-center text-white-50 mb-3">
-                                    <i class="fas fa-calendar-alt me-2"></i>
-                                    <small>Expected: {{ $project->expected_completion->format('M Y') }}</small>
-                                </div>
-
-                                <div class="d-flex flex-wrap gap-2">
-                                    @foreach($project->tech_stack_array as $tech)
-                                        <span class="badge bg-secondary">{{ trim($tech) }}</span>
-                                    @endforeach
-                                </div>
+                    <div class="process-timeline mt-3">
+                        <div class="process-step">
+                            <span class="process-num">1</span>
+                            <svg class="process-icon" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg1" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#8B8BFF"/><stop offset="100%" stop-color="#FFD6BA"/></linearGradient></defs><path d="M16 4A12 12 0 1 0 28 16L16 16Z" fill="url(#pg1)"/></svg>
+                            <div>
+                                <h5 class="fw-semibold mb-1" style="font-size: 1rem;">Architecture &amp; Design Research</h5>
+                                <p class="small mb-0" style="color: var(--text-secondary);">Systematic exploration of requirements, PostgreSQL schema design, modular API planning, and clean UI/UX structure before writing code.</p>
                             </div>
                         </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
 
-    <!-- Skills Section - ENHANCED ATTRACTIVE DESIGN -->
-    @if($skills->count() > 0)
-        <section id="skills" class="py-5">
-            <div class="container">
-                <div class="text-center mb-5">
-                    <h2 class="display-5 fw-bold text-white mb-4">💻 Skills & Technologies</h2>
-                    <p class="lead text-white-50">Technologies I work with and my expertise levels</p>
-                </div>
-
-                @foreach($skillsByCategory as $category => $categorySkills)
-                    <div class="mb-4"> <!-- Reduced from mb-5 -->
-                        <div class="category-header mb-3"> <!-- Reduced from mb-4 -->
-                            <h3 class="category-title">
-                                @if($category == 'backend')
-                                    <i class="fas fa-server category-icon"></i>
-                                    <span>Backend Development</span>
-                                @elseif($category == 'frontend')
-                                    <i class="fas fa-palette category-icon"></i>
-                                    <span>Frontend Development</span>
-                                @elseif($category == 'database')
-                                    <i class="fas fa-database category-icon"></i>
-                                    <span>Database Technologies</span>
-                                @elseif($category == 'tools')
-                                    <i class="fas fa-tools category-icon"></i>
-                                    <span>Development Tools</span>
-                                @elseif($category == 'framework')
-                                    <i class="fas fa-layer-group category-icon"></i>
-                                    <span>Frameworks & Libraries</span>
-                                @else
-                                    <i class="fas fa-code category-icon"></i>
-                                    <span>{{ ucfirst(str_replace('_', ' ', $category)) }}</span>
-                                @endif
-                            </h3>
-                            <div class="category-line"></div>
+                        <div class="process-step">
+                            <span class="process-num">2</span>
+                            <svg class="process-icon" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg2" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#D8A7FF"/><stop offset="100%" stop-color="#8B8BFF"/></linearGradient></defs><circle cx="16" cy="16" r="12" fill="url(#pg2)" fill-opacity="0.25"/><path d="M16 4A12 12 0 0 1 28 16H16V4Z" fill="url(#pg2)"/></svg>
+                            <div>
+                                <h5 class="fw-semibold mb-1" style="font-size: 1rem;">Full-Stack Development (Laravel &amp; Docker)</h5>
+                                <p class="small mb-0" style="color: var(--text-secondary);">Building clean MVC backends, reusable Blade components, secure authentication, and containerized Docker environments for parity across dev and production.</p>
+                            </div>
                         </div>
 
-                        <div class="row g-3"> <!-- Reduced gap from g-4 -->
-                            @foreach($categorySkills as $skill)
-                                <div class="col-lg-3 col-md-4 col-sm-6">
-                                    <div class="skill-card" data-skill="{{ strtolower($skill->name) }}">
-                                        <div class="skill-card-inner">
-                                            <!-- Front of card -->
-                                            <div class="skill-card-front">
-                                                <div class="skill-icon-wrapper">
-                                                    @if($skill->icon)
-                                                        <div class="skill-icon">{{ $skill->icon }}</div>
-                                                    @else
-                                                        <div class="skill-icon skill-icon-default">
-                                                            @if(stripos($skill->name, 'php') !== false)
-                                                                🐘
-                                                            @elseif(stripos($skill->name, 'javascript') !== false)
-                                                                ⚡
-                                                            @elseif(stripos($skill->name, 'html') !== false)
-                                                                🌐
-                                                            @elseif(stripos($skill->name, 'css') !== false)
-                                                                🎨
-                                                            @elseif(stripos($skill->name, 'mysql') !== false)
-                                                                🗄️
-                                                            @elseif(stripos($skill->name, 'laravel') !== false)
-                                                                🔥
-                                                            @elseif(stripos($skill->name, 'bootstrap') !== false)
-                                                                🅱️
-                                                            @elseif(stripos($skill->name, 'git') !== false)
-                                                                📚
-                                                            @else
-                                                                💻
-                                                            @endif
-                                                        </div>
-                                                    @endif
-                                                    <div class="skill-glow"></div>
+                        <div class="process-step">
+                            <span class="process-num">3</span>
+                            <svg class="process-icon" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="pg3" x1="0" y1="0" x2="32" y2="32"><stop offset="0%" stop-color="#FFD6BA"/><stop offset="100%" stop-color="#D8A7FF"/></linearGradient></defs><path d="M16 4A12 12 0 1 1 6.5 23.3L16 16V4Z" fill="url(#pg3)"/></svg>
+                            <div>
+                                <h5 class="fw-semibold mb-1" style="font-size: 1rem;">QA, Automation &amp; Deployment (CI/CD to Render)</h5>
+                                <p class="small mb-0" style="color: var(--text-secondary);">Thorough manual testing, structured test cases, bug hunting, and reliable automated deployments to Render with PostgreSQL migrations and caching.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7" id="projects">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h2 class="section-heading mb-0">
+                            Featured Projects
+                            <span class="sparkle-inline">✦</span>
+                        </h2>
+                        <a href="{{ route('projects.index') }}" class="small text-decoration-none fw-medium" style="color: var(--text-secondary);">
+                            View all <i class="fas fa-arrow-right ms-1" style="font-size: 0.72rem;"></i>
+                        </a>
+                    </div>
+
+                    @if(isset($projects) && $projects->count() > 0)
+                        <div class="row g-3">
+                            @foreach($projects as $index => $project)
+                                @php $pUi = $project->ui_config ?? []; @endphp
+                                <div class="col-md-6">
+                                    <article class="{{ $cardClasses($projStyle, $pUi) }}">
+                                        <div class="project-banner">
+                                            @if($project->image)
+                                                <img src="{{ $project->image_url }}" alt="{{ $project->title }}">
+                                            @else
+                                                <div class="project-banner-placeholder {{ $index % 2 === 1 ? 'alt' : '' }}">
+                                                    {{ strtoupper(substr($project->title, 0, 2)) }}
                                                 </div>
-
-                                                <h4 class="skill-name">{{ $skill->name }}</h4>
-
-                                                <div class="skill-level">
-                                                    <div class="skill-stars">
-                                                        @for($i = 1; $i <= 5; $i++)
-                                                            <i class="fas fa-star {{ $i <= $skill->proficiency_level ? 'active' : '' }}"
-                                                                style="animation-delay: {{ $i * 0.1 }}s"></i>
-                                                        @endfor
-                                                    </div>
-                                                </div>
-
-                                                <div class="skill-progress-wrapper">
-                                                    <div class="skill-progress-track">
-                                                        <div class="skill-progress-fill"
-                                                            data-width="{{ $skill->proficiency_level * 20 }}"></div>
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <!-- Back of card -->
-                                            <div class="skill-card-back">
-                                                <div class="skill-details">
-                                                    <h4 class="skill-name-back">{{ $skill->name }}</h4>
-                                                    @if($skill->description)
-                                                        <p class="skill-description">{{ $skill->description }}</p>
-                                                    @else
-                                                        <p class="skill-description">
-                                                            @if(stripos($skill->name, 'php') !== false)
-                                                                Server-side scripting language for web development
-                                                            @elseif(stripos($skill->name, 'javascript') !== false)
-                                                                Dynamic programming language for interactive web experiences
-                                                            @elseif(stripos($skill->name, 'html') !== false)
-                                                                Markup language for structuring web content
-                                                            @elseif(stripos($skill->name, 'css') !== false)
-                                                                Styling language for beautiful web interfaces
-                                                            @elseif(stripos($skill->name, 'mysql') !== false)
-                                                                Relational database management system
-                                                            @elseif(stripos($skill->name, 'laravel') !== false)
-                                                                PHP framework for elegant web applications
-                                                            @else
-                                                                Professional expertise in {{ $skill->name }}
-                                                            @endif
-                                                        </p>
-                                                    @endif
-
-                                                    <div class="skill-experience">
-                                                        <div class="experience-item">
-                                                            <i class="fas fa-clock"></i>
-                                                            <span>
-                                                                @if($skill->experience_text)
-                                                                    {{ $skill->experience_text }}
-                                                                @elseif($skill->proficiency_level >= 4)
-                                                                    3+ Years Experience
-                                                                @elseif($skill->proficiency_level >= 3)
-                                                                    2+ Years Experience
-                                                                @else
-                                                                    1+ Year Experience
-                                                                @endif
-                                                            </span>
-                                                        </div>
-                                                        <div class="experience-item">
-                                                            <i class="fas fa-project-diagram"></i>
-                                                            <span>
-                                                                @if($skill->projects_text)
-                                                                    {{ $skill->projects_text }}
-                                                                @elseif($skill->proficiency_level >= 4)
-                                                                    10+ Projects
-                                                                @elseif($skill->proficiency_level >= 3)
-                                                                    5+ Projects
-                                                                @else
-                                                                    Multiple Projects
-                                                                @endif
-                                                            </span>
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
+                                            @endif
                                         </div>
+                                        <h5 class="fw-bold mb-2" style="font-size: 1.05rem;">{{ $project->title }}</h5>
+                                        <p class="small mb-3" style="color: var(--text-secondary); line-height: 1.55;">{{ Str::limit($project->description, 105) }}</p>
+                                        <div class="d-flex flex-wrap gap-1 mb-3">
+                                            @foreach(array_slice($project->tech_stack_array, 0, 4) as $tech)
+                                                <span class="tech-pill">{{ trim($tech) }}</span>
+                                            @endforeach
+                                        </div>
+                                        <div class="d-flex align-items-center justify-content-between gap-2 mt-auto pt-2" style="border-top: 1px solid var(--border-hairline);">
+                                            <div class="d-flex align-items-center gap-3">
+                                                @if($project->live_link)
+                                                    <a href="{{ $project->live_link }}" target="_blank" rel="noopener noreferrer" class="small text-decoration-none d-inline-flex align-items-center gap-1" style="color: var(--text-secondary);"><i class="fas fa-arrow-up-right-from-square" style="font-size: 0.7rem;"></i> Demo</a>
+                                                @endif
+                                                @if($project->github_link)
+                                                    <a href="{{ $project->github_link }}" target="_blank" rel="noopener noreferrer" class="small text-decoration-none d-inline-flex align-items-center gap-1" style="color: var(--text-secondary);"><i class="fab fa-github"></i> GitHub</a>
+                                                @endif
+                                            </div>
+                                            <a href="{{ route('projects.show', $project) }}" class="small text-decoration-none fw-medium" style="color: var(--accent-mid);">Details →</a>
+                                        </div>
+                                    </article>
+                                </div>
+                            @endforeach
+                        </div>
+                    @else
+                        <div class="{{ $cardClasses($projStyle) }} text-center py-5"><p class="mb-0" style="color: var(--text-muted);">No featured projects published yet.</p></div>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
+
+    {{-- IN THE LAB (WIP) + QA ACHIEVEMENTS --}}
+    <section class="py-5">
+        <div class="container-obsidian">
+            <div class="row g-5 align-items-start">
+                <div class="col-lg-5" id="lab">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h2 class="section-heading mb-0">
+                            In the Lab (WIP)
+                            <span class="sparkle-inline">✦</span>
+                        </h2>
+                        <a href="{{ route('lab') }}" class="small text-decoration-none fw-medium" style="color: var(--text-secondary);">Roadmap →</a>
+                    </div>
+
+                    @if(isset($upcomingProjects) && $upcomingProjects->count() > 0)
+                        <div class="d-flex flex-column gap-3">
+                            @foreach($upcomingProjects as $item)
+                                @php $lUi = $item->ui_config ?? []; @endphp
+                                <div class="{{ $cardClasses($labStyle, $lUi) }}">
+                                    <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                                        <h6 class="fw-semibold mb-0" style="color: var(--text-primary);">{{ $item->title }}</h6>
+                                        <span class="small flex-shrink-0" style="color: var(--text-muted);">{{ $item->expected_completion ? $item->expected_completion->format('M Y') : ucfirst(str_replace('_', ' ', $item->status)) }}</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <div class="lab-progress-track flex-grow-1"><div class="lab-progress-fill" style="width: {{ max(0, min(100, (int) $item->progress_percentage)) }}%;"></div></div>
+                                        <span class="small fw-semibold" style="color: var(--text-primary); min-width: 36px; text-align: right;">{{ (int) $item->progress_percentage }}%</span>
+                                    </div>
+                                    <div class="d-flex align-items-center justify-content-between gap-2">
+                                        <span class="small" style="color: var(--text-secondary);">{{ Str::limit($item->description, 65) }}</span>
+                                        <span class="tech-pill">{{ ucfirst(str_replace('_', ' ', $item->status)) }}</span>
                                     </div>
                                 </div>
                             @endforeach
                         </div>
-                    </div>
-                @endforeach
-            </div>
-        </section>
-    @endif
-
-    <!-- Achievements Section -->
-    @if($qaAchievements->count() > 0)
-        <section id="achievements" class="py-5">
-            <div class="container">
-                <div class="text-center mb-5">
-                    <h2 class="display-5 fw-bold text-white mb-4">🏆 Achievements</h2>
-                    <p class="lead text-white-50">My accomplishments, certifications, and milestones</p>
+                    @else
+                        <div class="{{ $cardClasses($labStyle) }} text-center py-4"><p class="small mb-0" style="color: var(--text-muted);">No lab experiments active right now.</p></div>
+                    @endif
                 </div>
 
-                <div class="row g-4">
-                    @foreach($qaAchievements as $achievement)
-                        <div class="col-lg-4">
-                            <div class="handmade-card p-4 h-100">
-                                <div class="d-flex align-items-center mb-3">
-                                    <div class="me-3" style="font-size: 1.5rem;">{{ $achievement->tool_icon }}</div>
-                                    <div>
-                                        <h6 class="fw-bold text-white mb-1">{{ $achievement->title }}</h6>
-                                        <span
-                                            class="badge {{ $achievement->achievement_type == 'bug_found' ? 'bg-danger' : ($achievement->achievement_type == 'automation_created' ? 'bg-info' : 'bg-success') }}">
-                                            {{ ucfirst(str_replace('_', ' ', $achievement->achievement_type)) }}
-                                        </span>
-                                    </div>
-                                </div>
+                <div class="col-lg-7" id="achievements">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h2 class="section-heading mb-0">
+                            QA Achievements
+                            <span class="sparkle-inline">✦</span>
+                        </h2>
+                        <a href="{{ route('achievements') }}" class="small text-decoration-none fw-medium" style="color: var(--text-secondary);">All milestones →</a>
+                    </div>
 
-                                <p class="text-white-50 mb-4">{{ $achievement->description }}</p>
-
-                                <div class="row text-center mb-3">
-                                    <div class="col-6">
-                                        <small class="text-white-50 d-block">Tool Used</small>
-                                        <strong class="text-white">{{ $achievement->tool_used }}</strong>
-                                    </div>
-                                    @if($achievement->bugs_found > 0)
-                                        <div class="col-6">
-                                            <small class="text-white-50 d-block">Bugs Found</small>
-                                            <strong class="text-danger">{{ $achievement->bugs_found }}</strong>
+                    @if(isset($qaAchievements) && $qaAchievements->count() > 0)
+                        <div class="row g-3">
+                            @foreach($qaAchievements->take(6) as $ach)
+                                @php $qUi = $ach->ui_config ?? []; @endphp
+                                <div class="col-sm-6 col-md-4">
+                                    <div class="{{ $cardClasses($qaStyle, $qUi) }}">
+                                        <div class="d-flex align-items-center justify-content-between mb-3">
+                                            <span class="fs-5">{{ $ach->tool_icon }}</span>
+                                            <span class="tech-pill">{{ $ach->tool_used }}</span>
                                         </div>
-                                    @endif
-                                </div>
-
-                                <div class="text-center">
-                                    <small class="text-white-50">{{ $achievement->achievement_date->format('M Y') }}</small>
-                                </div>
-
-                                @if($achievement->impact)
-                                    <div class="mt-3 p-3 rounded" style="background: rgba(34, 197, 94, 0.1);">
-                                        <small class="text-success">
-                                            <i class="fas fa-chart-line me-2"></i>{{ $achievement->impact }}
-                                        </small>
+                                        @if($ach->bugs_found > 0)
+                                            <div class="metric-gradient mb-1">{{ $ach->bugs_found }}+</div>
+                                        @else
+                                            <div class="metric-gradient mb-1" style="font-size: 1.35rem;">{{ $ach->achievement_date ? $ach->achievement_date->format('Y') : 'QA' }}</div>
+                                        @endif
+                                        <h6 class="fw-semibold mb-1" style="font-size: 0.92rem;">{{ $ach->title }}</h6>
+                                        <p class="small mb-0 mt-auto" style="color: var(--text-secondary); font-size: 0.78rem;">{{ Str::limit($ach->impact ?: $ach->description, 68) }}</p>
                                     </div>
-                                @endif
-                            </div>
+                                </div>
+                            @endforeach
                         </div>
-                    @endforeach
-                </div>
-            </div>
-        </section>
-    @endif
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-5">
-        <div class="container">
-            <div class="text-center mb-5">
-                <h2 class="display-5 fw-bold text-white mb-4">Get In Touch</h2>
-                <p class="lead text-white-50">Let's discuss your next project</p>
-            </div>
-
-            <div class="row g-5">
-                <div class="col-lg-6">
-                    <div class="handmade-card p-4">
-                        <h5 class="fw-bold text-white mb-4">Contact Information</h5>
-
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="me-3">
-                                <i class="fas fa-envelope fa-lg" style="color: var(--primary-color);"></i>
-                            </div>
-                            <div>
-                                <h6 class="text-white mb-1">Email</h6>
-                                <a href="mailto:{{ $settings['email'] ?? 'sandipanbhunia18@gmail.com' }}"
-                                    class="text-white-50 text-decoration-none"
-                                    onclick="return confirmNavigation(event, 'Open your email app?')">
-                                    <p class="text-white-50 mb-0">{{ $settings['email'] ?? 'sandipanbhunia18@gmail.com' }}
-                                    </p>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="me-3">
-                                <i class="fas fa-phone fa-lg text-success"></i>
-                            </div>
-                            <div>
-                                <h6 class="text-white mb-1">Phone</h6>
-                                <a href="tel:{{ $settings['phone'] ?? '+918972966158' }}"
-                                    class="text-white-50 text-decoration-none"
-                                    onclick="return confirmNavigation(event, 'Open dialer to call?')">
-                                    <p class="text-white-50 mb-0">{{ $settings['phone'] ?? '+91 8972966158' }}</p>
-                                </a>
-                            </div>
-                        </div>
-
-                        <div class="d-flex align-items-center">
-                            <div class="me-3">
-                                <i class="fas fa-map-marker-alt fa-lg text-warning"></i>
-                            </div>
-                            <div>
-                                <h6 class="text-white mb-1">Location</h6>
-                                <a href="https://www.google.com/maps/search/?api=1&query={{ urlencode($settings['location'] ?? 'Purba Medinipur, West Bengal, India') }}"
-                                    target="_blank" rel="noopener noreferrer" class="text-white-50 text-decoration-none"
-                                    onclick="return confirmNavigation(event, 'Open location in maps?')">
-                                    <p class="text-white-50 mb-0">
-                                        {{ $settings['location'] ?? 'Purba Medinipur, West Bengal' }}
-                                    </p>
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="col-lg-6">
-                    <div class="handmade-card p-4">
-                        <form onsubmit="handleContact(event)">
-                            @csrf
-                            <div class="mb-3">
-                                <label class="form-label text-white">Name</label>
-                                <input type="text" name="name"
-                                    class="form-control bg-transparent border-secondary text-white" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label text-white">Email</label>
-                                <input type="email" name="email"
-                                    class="form-control bg-transparent border-secondary text-white" required>
-                            </div>
-
-                            <div class="mb-3">
-                                <label class="form-label text-white">Subject</label>
-                                <input type="text" name="subject"
-                                    class="form-control bg-transparent border-secondary text-white" required>
-                            </div>
-
-                            <div class="mb-4">
-                                <label class="form-label text-white">Message</label>
-                                <textarea name="message" rows="5"
-                                    class="form-control bg-transparent border-secondary text-white" required></textarea>
-                            </div>
-
-                            <button type="submit" class="btn-handmade w-100">
-                                <i class="fas fa-paper-plane me-2"></i>Send Message
-                            </button>
-                        </form>
-                    </div>
+                    @else
+                        <div class="{{ $cardClasses($qaStyle) }} text-center py-4"><p class="small mb-0" style="color: var(--text-muted);">No QA achievements published yet.</p></div>
+                    @endif
                 </div>
             </div>
         </div>
     </section>
 
-    @push('scripts')
-        <script>
-            function showAllProjects() {
-                const allProjects = @json($allProjects);
-
-                if (allProjects.length === 0) {
-                    alert('No projects available to display.');
-                    return;
-                }
-
-                let projectsHtml = '<div class="row g-4">';
-                allProjects.forEach((project, index) => {
-                    const techStack = project.tech_stack.split(',').map(tech =>
-                        `<span class="badge me-2 mb-2" style="background: var(--primary-color);">${tech.trim()}</span>`
-                    ).join('');
-
-                    const githubLink = project.github_link ?
-                        `<a href="${project.github_link}" target="_blank" class="text-white-50 me-3">
-                                    <i class="fab fa-github fa-lg"></i>
-                                </a>` : '';
-
-                    const liveLink = project.live_link ?
-                        `<a href="${project.live_link}" target="_blank" class="text-white-50">
-                                    <i class="fas fa-external-link-alt fa-lg"></i>
-                                </a>` : '';
-
-                    projectsHtml += `
-                                <div class="col-md-6">
-                                    <div class="handmade-card p-4 h-100">
-                                        ${project.image ? `<div class="mb-4">
-                                            <img src="${project.image_url}" alt="${project.title}" 
-                                                 class="img-fluid rounded" style="height: 200px; width: 100%; object-fit: cover;">
-                                        </div>` : ''}
-
-                                        <h5 class="fw-bold text-white mb-3">${project.title}</h5>
-                                        <p class="text-white-50 mb-4">${project.description}</p>
-
-                                        <div class="mb-4">${techStack}</div>
-
-                                        <div class="d-flex gap-3">
-                                            ${githubLink}
-                                            ${liveLink}
-                                        </div>
-                                    </div>
-                                </div>
-                            `;
-                });
-                projectsHtml += '</div>';
-
-                // Simple modal alternative
-                const modal = document.createElement('div');
-                modal.className = 'position-fixed top-0 start-0 w-100 h-100 d-flex align-items-center justify-content-center';
-                modal.style.background = 'rgba(0, 0, 0, 0.8)';
-                modal.style.zIndex = '9999';
-                modal.innerHTML = `
-                            <div class="bg-dark rounded p-4 m-3" style="max-width: 90vw; max-height: 90vh; overflow-y: auto;">
-                                <div class="d-flex justify-content-between align-items-center mb-4">
-                                    <h4 class="text-white mb-0">All Projects</h4>
-                                    <button class="btn btn-outline-light btn-sm" onclick="this.closest('.position-fixed').remove()">
-                                        <i class="fas fa-times"></i>
-                                    </button>
-                                </div>
-                                ${projectsHtml}
-                            </div>
-                        `;
-
-                document.body.appendChild(modal);
-            }
-        </script>
-    @endpush
+    {{-- CTA --}}
+    <section class="py-5" id="contact">
+        <div class="container-obsidian">
+            <div class="cta-obsidian ui-card--{{ $ctaStyle['card_variant'] ?? 'elevated' }} ui-border--{{ $ctaStyle['border_style'] ?? 'solid' }}">
+                <h2 class="fw-bold mb-3 position-relative" style="font-size: clamp(1.65rem, 3.2vw, 2.35rem); letter-spacing: -0.03em;">
+                    Have an idea about a project?
+                </h2>
+                <p class="mb-4 mx-auto position-relative" style="max-width: 520px; color: var(--text-secondary);">
+                    Let's build something scalable, reliable, and thoughtfully tested together.
+                </p>
+                <div class="d-flex flex-wrap align-items-center justify-content-center gap-3 position-relative">
+                    <a href="{{ route('contact.page') }}" class="btn-pill-gradient btn-pill-lg">
+                        <span>Get in Touch</span>
+                        <i class="fas fa-arrow-up-right-from-square" style="font-size: 0.78rem;"></i>
+                    </a>
+                    @if(isset($publicCvs) && $publicCvs->count() > 0)
+                        @php $primaryCv = $publicCvs->first(); @endphp
+                        <a href="{{ $primaryCv->download_url }}" target="_blank" rel="noopener noreferrer" class="btn-pill-outline btn-pill-lg">
+                            <i class="fas fa-file-arrow-down"></i><span>Download CV</span>
+                        </a>
+                        <button type="button"
+                            onclick="viewCV('{{ $primaryCv->id }}', '{{ addslashes($primaryCv->label) }}', '{{ $primaryCv->embed_url }}', '{{ $primaryCv->download_url }}')"
+                            class="btn-pill-outline btn-pill-lg">
+                            <i class="fas fa-eye"></i><span>Preview CV</span>
+                        </button>
+                    @endif
+                </div>
+            </div>
+        </div>
+    </section>
 @endsection

@@ -143,6 +143,7 @@
                 <a href="{{ route('admin.qa-achievements.show', $qaAchievement) }}" class="px-6 py-3 bg-gray-600 hover:bg-gray-700 text-white rounded-lg transition-colors">
                     Cancel
                 </a>
+                @include('admin.partials.ui-config-fields', ['uiConfig' => old('ui_config', $qaAchievement->ui_config ?? [])])
                 <button type="submit" class="px-6 py-3 bg-primary-600 hover:bg-primary-700 text-white rounded-lg transition-colors">
                     <i class="fas fa-save mr-2"></i>Update Achievement
                 </button>

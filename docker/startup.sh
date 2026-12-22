@@ -44,9 +44,24 @@ fi
 # Seed database (with error handling)
 echo "🌱 Seeding database..."
 if php artisan db:seed --class=PortfolioSeeder --force; then
-    echo "✅ Database seeded successfully"
+    echo "✅ Portfolio seeded successfully"
 else
-    echo "⚠️ Database seeding failed or already exists, continuing..."
+    echo "⚠️ Portfolio seeding failed or already exists, continuing..."
+fi
+if php artisan db:seed --class=ThemeSeeder --force; then
+    echo "✅ Themes seeded successfully"
+else
+    echo "⚠️ Theme seeding failed or already exists, continuing..."
+fi
+if php artisan db:seed --class=PageSectionSeeder --force; then
+    echo "✅ Page sections seeded successfully"
+else
+    echo "⚠️ Page section seeding failed or already exists, continuing..."
+fi
+if php artisan db:seed --class=EducationSeeder --force; then
+    echo "✅ Educations seeded successfully"
+else
+    echo "⚠️ Education seeding failed or already exists, continuing..."
 fi
 
 # Clear ALL caches to ensure fresh deployment

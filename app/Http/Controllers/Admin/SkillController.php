@@ -31,10 +31,13 @@ class SkillController extends Controller
             'projects_text' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer',
             'is_featured' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
-        Skill::create($request->all());
+        $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
+        Skill::create($data);
 
         return redirect()->route('admin.skills.index')->with('success', 'Skill created successfully!');
     }
@@ -61,10 +64,13 @@ class SkillController extends Controller
             'projects_text' => 'nullable|string|max:255',
             'sort_order' => 'nullable|integer',
             'is_featured' => 'boolean',
-            'is_active' => 'boolean'
+            'is_active' => 'boolean',
+            'ui_config' => 'nullable|array',
         ]);
 
-        $skill->update($request->all());
+        $data = $request->all();
+        $data['ui_config'] = array_filter($request->input('ui_config', []), fn ($v) => $v !== null && $v !== '');
+        $skill->update($data);
 
         return redirect()->route('admin.skills.index')->with('success', 'Skill updated successfully!');
     }
